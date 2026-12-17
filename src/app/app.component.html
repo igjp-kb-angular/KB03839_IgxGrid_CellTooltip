@@ -1,0 +1,22 @@
+<div class="grid-wrapper">
+  <igx-grid #grid1 [data]="data" height="400px" width="100%" [autoGenerate]="false">
+    <igx-column field="ProductId" header="製品ID">
+      <ng-template igxCell let-cell="cell" let-val>
+        <span title="{{val}}">
+          {{val}}
+        </span>
+      </ng-template>
+    </igx-column>
+    <igx-column field="ProductName" header="製品名">
+      <ng-template igxCell let-cell="cell" let-val>
+        <span #target="tooltipTarget" [igxTooltipTarget]="tooltipRef">
+          {{val}}
+        </span>
+        <div #tooltipRef="tooltip" igxTooltip>
+          {{val}}
+        </div>
+      </ng-template>
+    </igx-column>
+    <igx-column field="StockedAmount" header="在庫数"></igx-column>
+  </igx-grid>
+</div>
